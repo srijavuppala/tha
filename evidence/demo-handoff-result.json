@@ -1,0 +1,25 @@
+{
+  "status": "resumed",
+  "controlOwner": "automation",
+  "intervention": {
+    "id": "int-4e717159",
+    "createdAt": "2026-08-13T20:29:28.044Z",
+    "status": "waiting_for_operator",
+    "controlOwner": "human",
+    "capability": "open_sub_account_demo",
+    "stepId": "risk-approval",
+    "reason": "Risky action openSubAccount requires human approval.",
+    "liveSession": {
+      "url": "http://127.0.0.1:4100/members/12***5",
+      "note": "Automation is paused; the browser context remains open for operator control."
+    },
+    "evidence": {
+      "screenshot": "/Users/srijavuppala/computer-use-automation-system/evidence/demo-handoff-handoff.png"
+    }
+  },
+  "resume": {
+    "resumedAt": "2026-08-13T20:29:28.166Z",
+    "operatorId": "demo-operator",
+    "notes": "Demo operator reviewed the same browser context and returned control."
+  }
+}

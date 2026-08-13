@@ -1,0 +1,6 @@
+node_modules/
+.env
+operator/resume.json
+operator/session.json
+evidence/*.webm
+playwright-report/

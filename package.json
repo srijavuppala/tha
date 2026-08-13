@@ -1,0 +1,23 @@
+{
+  "name": "computer-use-automation-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Take-home vertical slice: LLM discovery to deterministic computer-use replay with guardrails and handoff.",
+  "scripts": {
+    "app": "node src/server.js",
+    "discover": "node src/cli.js discover",
+    "replay": "node src/cli.js replay",
+    "demo": "node src/cli.js demo",
+    "demo:error": "node src/cli.js demo-error",
+    "demo:handoff": "node src/cli.js demo-handoff",
+    "test": "node src/smoke-test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^5.0.0",
+    "playwright": "^1.54.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {}
+}

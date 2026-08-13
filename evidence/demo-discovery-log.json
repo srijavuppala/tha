@@ -1,0 +1,221 @@
+[
+  {
+    "ts": "2026-08-13T20:05:10.518Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "discovery.start",
+    "data": {
+      "goal": "look up member 12***5 and read their current savings balance",
+      "target": "http://127.0.0.1:4100/members/search",
+      "planner": "demo-planner",
+      "note": "Offline deterministic planner used; set OPENAI_API_KEY to use live LLM planning."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:10.537Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "observe",
+    "data": {
+      "url": "about:blank",
+      "title": "",
+      "text": "",
+      "controls": []
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:10.537Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "planner.decision",
+    "data": {
+      "type": "navigate",
+      "url": "http://127.0.0.1:4100/members/search",
+      "reasoning": "Start at the allowlisted target entrypoint."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:10.537Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "type": "navigate",
+        "url": "http://127.0.0.1:4100/members/search",
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.061Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "type": "navigate",
+        "url": "http://127.0.0.1:4100/members/search",
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.078Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "observe",
+    "data": {
+      "url": "http://127.0.0.1:4100/members/search",
+      "title": "Legacy Member Servicing",
+      "text": "CoreServ 8.4 > Member Inquiry\n\nMember Number\t\n\tFind Member\nDemo app instance 39915e71",
+      "controls": [
+        {
+          "tag": "input",
+          "role": "textbox",
+          "text": "Member Number",
+          "name": "memberId",
+          "ariaLabel": "Member Number",
+          "href": "",
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "role": "button",
+          "text": "Find Member",
+          "name": "",
+          "ariaLabel": "",
+          "href": "",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.078Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "planner.decision",
+    "data": {
+      "type": "click",
+      "target": {
+        "strategy": "role",
+        "role": "button",
+        "name": "Find Member",
+        "value": "Find Member",
+        "fallback": [
+          {
+            "strategy": "text",
+            "value": "Find Member",
+            "robustness": "Visible button text fallback for non-semantic legacy markup."
+          }
+        ],
+        "robustness": "Button role and accessible name are stable across DOM layout changes."
+      },
+      "reasoning": "Submit the member search form."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.078Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "type": "click",
+        "target": {
+          "strategy": "role",
+          "role": "button",
+          "name": "Find Member",
+          "value": "Find Member",
+          "fallback": [
+            {
+              "strategy": "text",
+              "value": "Find Member",
+              "robustness": "Visible button text fallback for non-semantic legacy markup."
+            }
+          ],
+          "robustness": "Button role and accessible name are stable across DOM layout changes."
+        },
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.137Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "type": "click",
+        "target": {
+          "strategy": "role",
+          "role": "button",
+          "name": "Find Member",
+          "value": "Find Member",
+          "fallback": [
+            {
+              "strategy": "text",
+              "value": "Find Member",
+              "robustness": "Visible button text fallback for non-semantic legacy markup."
+            }
+          ],
+          "robustness": "Button role and accessible name are stable across DOM layout changes."
+        },
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.162Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "observe",
+    "data": {
+      "url": "http://127.0.0.1:4100/members/search",
+      "title": "No Member Found",
+      "text": "No member found for member number .\nReturn to Search\nDemo app instance 60ef8ade",
+      "controls": [
+        {
+          "tag": "div",
+          "role": "status",
+          "text": "No member found for member number .",
+          "name": "",
+          "ariaLabel": "",
+          "href": "",
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "role": "link",
+          "text": "Return to Search",
+          "name": "",
+          "ariaLabel": "",
+          "href": "/members/search",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.162Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "planner.decision",
+    "data": {
+      "type": "done",
+      "reasoning": "Discovery reached a known business outcome screen. For the successful artifact demo use a known member."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.165Z",
+    "runId": "demo-discovery",
+    "kind": "discovery",
+    "type": "discovery.done",
+    "data": {
+      "artifactPath": "/Users/srijavuppala/computer-use-automation-system/artifacts/member-savings-balance.capability.json",
+      "outputs": {}
+    }
+  }
+]

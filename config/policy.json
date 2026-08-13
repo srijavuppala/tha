@@ -1,0 +1,14 @@
+{
+  "allowedOrigins": ["http://127.0.0.1:4100", "http://localhost:4100"],
+  "allowedPathPrefixes": ["/", "/members", "/operator"],
+  "allowedActions": ["navigate", "click", "fill", "press", "extract", "assert"],
+  "riskyActions": ["submitTransaction", "openSubAccount", "changeAddress", "transferFunds"],
+  "maxSteps": 12,
+  "defaultTimeoutMs": 8000,
+  "redaction": {
+    "memberId": "partial",
+    "accountNumber": "full",
+    "token": "full",
+    "password": "full"
+  }
+}

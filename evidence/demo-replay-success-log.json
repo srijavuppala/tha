@@ -1,0 +1,443 @@
+[
+  {
+    "ts": "2026-08-13T20:05:11.799Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.start",
+    "data": {
+      "capability": "lookup_member_savings_balance",
+      "version": "1.0.0",
+      "params": {
+        "memberId": "12***5"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.799Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s1",
+      "description": "Open the member inquiry entrypoint."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:11.815Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s1",
+        "type": "navigate",
+        "description": "Open the member inquiry entrypoint.",
+        "url": "http://127.0.0.1:4100/members/search",
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.327Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "id": "s1",
+        "type": "navigate",
+        "description": "Open the member inquiry entrypoint.",
+        "url": "http://127.0.0.1:4100/members/search",
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.327Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s1"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.327Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s2",
+      "description": "Enter the caller-supplied member number."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.333Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s2",
+        "type": "fill",
+        "description": "Enter the caller-supplied member number.",
+        "target": {
+          "strategy": "label",
+          "value": "Member Number",
+          "fallback": [
+            {
+              "strategy": "css",
+              "value": "input[name='memberId']",
+              "fallback": [],
+              "robustness": "Name attribute is acceptable fallback for the local legacy app, but not the primary strategy."
+            }
+          ],
+          "robustness": "Accessible label matches the visible operator label and survives table layout changes."
+        },
+        "valueFromParam": "memberId",
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.337Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "id": "s2",
+        "type": "fill",
+        "description": "Enter the caller-supplied member number.",
+        "target": {
+          "strategy": "label",
+          "value": "Member Number",
+          "fallback": [
+            {
+              "strategy": "css",
+              "value": "input[name='memberId']",
+              "fallback": [],
+              "robustness": "Name attribute is acceptable fallback for the local legacy app, but not the primary strategy."
+            }
+          ],
+          "robustness": "Accessible label matches the visible operator label and survives table layout changes."
+        },
+        "valueFromParam": "memberId",
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.337Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s2"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.337Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s3",
+      "description": "Submit the member search."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.340Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s3",
+        "type": "click",
+        "description": "Submit the member search.",
+        "target": {
+          "strategy": "role",
+          "value": "Find Member",
+          "role": "button",
+          "name": "Find Member",
+          "fallback": [
+            {
+              "strategy": "text",
+              "value": "Find Member",
+              "fallback": [],
+              "robustness": "Visible button text fallback for non-semantic legacy markup."
+            }
+          ],
+          "robustness": "Button role and accessible name are stable across DOM layout changes."
+        },
+        "recovery": [
+          {
+            "whenTextIncludes": "Temporary host delay cleared",
+            "action": "retryStep",
+            "value": "s2",
+            "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+          }
+        ],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.426Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "id": "s3",
+        "type": "click",
+        "description": "Submit the member search.",
+        "target": {
+          "strategy": "role",
+          "value": "Find Member",
+          "role": "button",
+          "name": "Find Member",
+          "fallback": [
+            {
+              "strategy": "text",
+              "value": "Find Member",
+              "fallback": [],
+              "robustness": "Visible button text fallback for non-semantic legacy markup."
+            }
+          ],
+          "robustness": "Button role and accessible name are stable across DOM layout changes."
+        },
+        "recovery": [
+          {
+            "whenTextIncludes": "Temporary host delay cleared",
+            "action": "retryStep",
+            "value": "s2",
+            "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+          }
+        ],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.426Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s3"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.426Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s4",
+      "description": "Classify the result screen before extraction."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.445Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s4",
+        "type": "assert",
+        "description": "Classify the result screen before extraction.",
+        "expect": {
+          "kind": "notTextIncludes",
+          "value": "Permission denied"
+        },
+        "recovery": [
+          {
+            "whenTextIncludes": "No member found",
+            "action": "businessOutcome",
+            "outcomeCode": "MEMBER_NOT_FOUND"
+          },
+          {
+            "whenTextIncludes": "Permission denied",
+            "action": "fail",
+            "outcomeCode": "PERMISSION_DENIED"
+          },
+          {
+            "whenTextIncludes": "Session timeout warning",
+            "action": "clickText",
+            "value": "Continue session",
+            "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+          }
+        ],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.446Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "id": "s4",
+        "type": "assert",
+        "description": "Classify the result screen before extraction.",
+        "expect": {
+          "kind": "notTextIncludes",
+          "value": "Permission denied"
+        },
+        "recovery": [
+          {
+            "whenTextIncludes": "No member found",
+            "action": "businessOutcome",
+            "outcomeCode": "MEMBER_NOT_FOUND"
+          },
+          {
+            "whenTextIncludes": "Permission denied",
+            "action": "fail",
+            "outcomeCode": "PERMISSION_DENIED"
+          },
+          {
+            "whenTextIncludes": "Session timeout warning",
+            "action": "clickText",
+            "value": "Continue session",
+            "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+          }
+        ],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.446Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s4"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.446Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s5",
+      "description": "Verify that the account summary is visible."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.447Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s5",
+        "type": "assert",
+        "description": "Verify that the account summary is visible.",
+        "expect": {
+          "kind": "textIncludes",
+          "value": "Account Summary"
+        },
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.447Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "id": "s5",
+        "type": "assert",
+        "description": "Verify that the account summary is visible.",
+        "expect": {
+          "kind": "textIncludes",
+          "value": "Account Summary"
+        },
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.447Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s5"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.447Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.start",
+    "data": {
+      "stepId": "s6",
+      "description": "Extract the savings balance from the Savings account row."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.448Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "id": "s6",
+        "type": "extract",
+        "description": "Extract the savings balance from the Savings account row.",
+        "target": {
+          "strategy": "tableCellNearText",
+          "value": "Savings",
+          "nearText": "Savings",
+          "fallback": [],
+          "robustness": "Targets the row by visible business label and extracts the balance cell, avoiding brittle tenant-specific IDs."
+        },
+        "outputKey": "savingsBalance",
+        "extract": {
+          "kind": "savingsBalanceFromTable"
+        },
+        "recovery": [],
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.450Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.step.success",
+    "data": {
+      "stepId": "s6"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:05:12.451Z",
+    "runId": "demo-replay-success",
+    "kind": "replay",
+    "type": "replay.finish",
+    "data": {
+      "status": "success",
+      "outcomeCode": "OK",
+      "outputs": {
+        "savingsBalance": "$2,451.22"
+      },
+      "recoveries": []
+    }
+  }
+]

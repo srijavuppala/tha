@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "capability.v1",
+  "capability": {
+    "name": "lookup_member_savings_balance",
+    "version": "1.0.0",
+    "status": "draft",
+    "summary": "Look up a member by member number and return the current savings balance.",
+    "vendorProduct": "CoreServ-demo",
+    "tenantScope": {
+      "kind": "vendor-base",
+      "compatibleAppVersions": [
+        "8.x-demo"
+      ]
+    }
+  },
+  "contract": {
+    "inputs": {
+      "memberId": {
+        "type": "string",
+        "required": true,
+        "sensitive": true,
+        "description": "Institution member number supplied by the calling agent."
+      }
+    },
+    "outputs": {
+      "savingsBalance": {
+        "type": "string",
+        "sensitive": false,
+        "description": "Visible current balance for the Savings account row."
+      }
+    },
+    "outcomes": [
+      {
+        "code": "OK",
+        "kind": "success",
+        "description": "Member detail reached and savings balance extracted."
+      },
+      {
+        "code": "MEMBER_NOT_FOUND",
+        "kind": "business",
+        "description": "The member number does not exist in this tenant/app instance."
+      },
+      {
+        "code": "SESSION_INTERSTITIAL_DISMISSED",
+        "kind": "recoverable",
+        "description": "A known session warning was dismissed and replay continued."
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "kind": "failure",
+        "description": "The operator/app account lacks permission to view this member."
+      },
+      {
+        "code": "POLICY_BLOCKED",
+        "kind": "failure",
+        "description": "The requested action or target was outside configured guardrails."
+      },
+      {
+        "code": "UNEXPECTED_STATE",
+        "kind": "failure",
+        "description": "Replay observed a screen it could not classify or recover from."
+      }
+    ]
+  },
+  "target": {
+    "surface": "legacy-web",
+    "entrypoint": "http://127.0.0.1:4100/members/search",
+    "allowlistPolicyRef": "config/policy.json"
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "type": "navigate",
+      "description": "Open the member inquiry entrypoint.",
+      "url": "http://127.0.0.1:4100/members/search",
+      "risk": "safe",
+      "recovery": []
+    },
+    {
+      "id": "s2",
+      "type": "fill",
+      "description": "Enter the caller-supplied member number.",
+      "target": {
+        "strategy": "label",
+        "value": "Member Number",
+        "fallback": [
+          {
+            "strategy": "css",
+            "value": "input[name='memberId']",
+            "robustness": "Name attribute is acceptable fallback for the local legacy app, but not the primary strategy."
+          }
+        ],
+        "robustness": "Accessible label matches the visible operator label and survives table layout changes."
+      },
+      "valueFromParam": "memberId",
+      "risk": "safe",
+      "recovery": []
+    },
+    {
+      "id": "s3",
+      "type": "click",
+      "description": "Submit the member search.",
+      "target": {
+        "strategy": "role",
+        "role": "button",
+        "name": "Find Member",
+        "value": "Find Member",
+        "fallback": [
+          {
+            "strategy": "text",
+            "value": "Find Member",
+            "robustness": "Visible button text fallback for non-semantic legacy markup."
+          }
+        ],
+        "robustness": "Button role and accessible name are stable across DOM layout changes."
+      },
+      "risk": "safe",
+      "recovery": [
+        {
+          "whenTextIncludes": "Temporary host delay cleared",
+          "action": "retryStep",
+          "value": "s2",
+          "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "assert",
+      "description": "Classify the result screen before extraction.",
+      "expect": {
+        "kind": "notTextIncludes",
+        "value": "Permission denied"
+      },
+      "risk": "safe",
+      "recovery": [
+        {
+          "whenTextIncludes": "No member found",
+          "action": "businessOutcome",
+          "outcomeCode": "MEMBER_NOT_FOUND"
+        },
+        {
+          "whenTextIncludes": "Permission denied",
+          "action": "fail",
+          "outcomeCode": "PERMISSION_DENIED"
+        },
+        {
+          "whenTextIncludes": "Session timeout warning",
+          "action": "clickText",
+          "value": "Continue session",
+          "outcomeCode": "SESSION_INTERSTITIAL_DISMISSED"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "assert",
+      "description": "Verify that the account summary is visible.",
+      "expect": {
+        "kind": "textIncludes",
+        "value": "Account Summary"
+      },
+      "risk": "safe",
+      "recovery": []
+    },
+    {
+      "id": "s6",
+      "type": "extract",
+      "description": "Extract the savings balance from the Savings account row.",
+      "outputKey": "savingsBalance",
+      "extract": {
+        "kind": "savingsBalanceFromTable"
+      },
+      "target": {
+        "strategy": "tableCellNearText",
+        "value": "Savings",
+        "nearText": "Savings",
+        "fallback": [],
+        "robustness": "Targets the row by visible business label and extracts the balance cell, avoiding brittle tenant-specific IDs."
+      },
+      "risk": "safe",
+      "recovery": []
+    }
+  ],
+  "checkpoint": {
+    "description": "The member detail Account Summary is visible before output extraction.",
+    "expect": {
+      "kind": "textIncludes",
+      "value": "Account Summary"
+    }
+  },
+  "reviewNotes": [
+    "No concrete member IDs or credentials are persisted in the artifact.",
+    "Primary locators prefer accessible label/role and visible business labels; CSS is fallback only.",
+    "Artifact is vendor-base so tenant-specific overrides can replace locators without changing the contract."
+  ],
+  "createdAt": "2026-08-13T19:30:13.316Z"
+}

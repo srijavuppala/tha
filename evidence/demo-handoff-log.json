@@ -1,0 +1,80 @@
+[
+  {
+    "ts": "2026-08-13T20:29:27.403Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "act.attempt",
+    "data": {
+      "action": {
+        "type": "navigate",
+        "url": "http://127.0.0.1:4100/members/12***5",
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:29:27.988Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "act.success",
+    "data": {
+      "action": {
+        "type": "navigate",
+        "url": "http://127.0.0.1:4100/members/12***5",
+        "risk": "safe"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:29:27.988Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "policy.blocked",
+    "data": {
+      "code": "RISKY_ACTION_REQUIRES_HUMAN",
+      "message": "Risky action openSubAccount requires human approval."
+    }
+  },
+  {
+    "ts": "2026-08-13T20:29:28.044Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "evidence.screenshot",
+    "data": {
+      "file": "/Users/srijavuppala/computer-use-automation-system/evidence/demo-handoff-handoff.png"
+    }
+  },
+  {
+    "ts": "2026-08-13T20:29:28.044Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "handoff.requested",
+    "data": {
+      "id": "int-4e717159",
+      "createdAt": "2026-08-13T20:29:28.044Z",
+      "status": "waiting_for_operator",
+      "controlOwner": "human",
+      "capability": "open_sub_account_demo",
+      "stepId": "risk-approval",
+      "reason": "Risky action openSubAccount requires human approval.",
+      "liveSession": {
+        "url": "http://127.0.0.1:4100/members/12***5",
+        "note": "Automation is paused; the browser context remains open for operator control."
+      },
+      "evidence": {
+        "screenshot": "/Users/srijavuppala/computer-use-automation-system/evidence/demo-handoff-handoff.png"
+      }
+    }
+  },
+  {
+    "ts": "2026-08-13T20:29:28.199Z",
+    "runId": "demo-handoff",
+    "kind": "handoff",
+    "type": "handoff.resumed",
+    "data": {
+      "resumedAt": "2026-08-13T20:29:28.166Z",
+      "operatorId": "demo-operator",
+      "notes": "Demo operator reviewed the same browser context and returned control."
+    }
+  }
+]
